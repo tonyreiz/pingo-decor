@@ -15,7 +15,7 @@ return new class extends Migration
             $table->integer('id_orcamento', true);
             $table->integer('id_cliente')->index('fk_orcamento_cliente');
             $table->string('titulo_orcamento', 50);
-            $table->decimal('valor_total_orcamento', 10);
+            $table->decimal('valor_total_orcamento', 10, 2);
             $table->text('prazo_execucao_orcamento');
             $table->text('observacoes_orcamento');
             $table->string('status_orcamento', 10);

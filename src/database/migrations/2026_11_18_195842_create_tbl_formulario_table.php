@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('endereco');
             $table->string('profissao')->nullable();
             $table->string('tipo_projeto');
-            $table->decimal('metragem')->nullable();
+            $table->decimal('metragem', 8, 2)->nullable();
             $table->string('prazo')->nullable();
             $table->text('descricao')->nullable();
             $table->text('observacoes')->nullable();
