@@ -15,5 +15,4 @@ class Briefing extends Model
 
     protected $fillable = ['id_projetos', 'conteudo_briefing'];
 
-    protected $casts = ['conteudo_briefing' => 'array'];
 }

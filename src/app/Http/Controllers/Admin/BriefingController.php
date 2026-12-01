@@ -31,17 +31,18 @@ class BriefingController extends Controller
     {
         $dados = $request->validate([
             'id_projetos' => ['required', 'integer', 'exists:tbl_projetos,id_projetos', 'unique:tbl_briefing,id_projetos'],
-            'conteudo_briefing' => ['required', 'string', 'json'],
+            'conteudo_briefing' => ['required', 'string'],
+        ], [
+            'id_projetos.required' => 'Selecione um projeto.',
+            'id_projetos.exists' => 'O projeto selecionado não foi encontrado.',
+            'id_projetos.unique' => 'Este projeto já possui um briefing.',
+            'conteudo_briefing.required' => 'Informe o conteúdo do briefing.',
+            'conteudo_briefing.string' => 'O conteúdo do briefing deve ser um texto.',
         ]);
-
-        $conteudo = json_decode($dados['conteudo_briefing'], true);
-        if (! is_array($conteudo) || $conteudo === []) {
-            return back()->withInput()->withErrors(['conteudo_briefing' => 'Informe um objeto ou lista JSON com pelo menos um campo.']);
-        }
 
         Briefing::create([
             'id_projetos' => $dados['id_projetos'],
-            'conteudo_briefing' => $conteudo,
+            'conteudo_briefing' => $dados['conteudo_briefing'],
         ]);
 
         return redirect()->route('admin.briefing.index')->with('sucesso', 'Briefing criado com sucesso.');
@@ -50,15 +51,13 @@ class BriefingController extends Controller
     public function update(Request $request, int $id): RedirectResponse
     {
         $dados = $request->validate([
-            'conteudo_briefing' => ['required', 'string', 'json'],
+            'conteudo_briefing' => ['required', 'string'],
+        ], [
+            'conteudo_briefing.required' => 'Informe o conteúdo do briefing.',
+            'conteudo_briefing.string' => 'O conteúdo do briefing deve ser um texto.',
         ]);
 
-        $conteudo = json_decode($dados['conteudo_briefing'], true);
-        if (! is_array($conteudo) || $conteudo === []) {
-            return back()->withInput()->withErrors(['conteudo_briefing' => 'Informe um objeto ou lista JSON com pelo menos um campo.']);
-        }
-
-        Briefing::findOrFail($id)->update(['conteudo_briefing' => $conteudo]);
+        Briefing::findOrFail($id)->update(['conteudo_briefing' => $dados['conteudo_briefing']]);
 
         return redirect()->route('admin.briefing.index')->with('sucesso', 'Briefing atualizado com sucesso.');
     }

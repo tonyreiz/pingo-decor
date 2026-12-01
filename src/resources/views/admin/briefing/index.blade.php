@@ -36,10 +36,7 @@
                             <td>{{ $briefing->data_atualizacao_briefing ? \Carbon\Carbon::parse($briefing->data_atualizacao_briefing)->format('d/m/Y H:i') : '—' }}</td>
                             <td>
                                 <div class="briefing-fields">
-                                    @foreach ($briefing->conteudo_briefing as $campo => $valor)
-                                        <p><strong>{{ is_string($campo) ? str($campo)->replace('_', ' ')->ucfirst() : 'Item ' . ($campo + 1) }}:</strong>
-                                            {{ is_scalar($valor) ? ($valor === '' ? '—' : $valor) : json_encode($valor, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}</p>
-                                    @endforeach
+                                    <p>{{ $briefing->conteudo_briefing }}</p>
                                 </div>
                             </td>
                             <td>
@@ -70,9 +67,9 @@
                     </select>
                 </div>
                 <div class="admin-field admin-field-full">
-                    <label for="novoConteudoBriefing">Conteúdo do briefing (JSON)</label>
-                    <textarea id="novoConteudoBriefing" name="conteudo_briefing" rows="14" required spellcheck="false">{{ old('conteudo_briefing', "{\n  \"ambiente\": \"\",\n  \"estilo\": \"\"\n}") }}</textarea>
-                    <small>Informe os campos do projeto em JSON válido.</small>
+                    <label for="novoConteudoBriefing">Conteúdo do briefing</label>
+                    <textarea id="novoConteudoBriefing" name="conteudo_briefing" rows="14" required>{{ old('conteudo_briefing') }}</textarea>
+                    <small>Digite livremente as informações do briefing.</small>
                 </div>
             </form>
             <x-slot name="footer">
@@ -88,9 +85,9 @@
                 @csrf
                 @method('PUT')
                 <div class="admin-field admin-field-full">
-                    <label for="conteudoBriefing{{ $briefing->id_briefing }}">Conteúdo do briefing (JSON)</label>
-                    <textarea id="conteudoBriefing{{ $briefing->id_briefing }}" name="conteudo_briefing" rows="14" required spellcheck="false">{{ json_encode($briefing->conteudo_briefing, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) }}</textarea>
-                    <small>Edite os campos mantendo a estrutura JSON válida. Exemplo: { "ambiente": "Quarto", "estilo": "Natural" }</small>
+                    <label for="conteudoBriefing{{ $briefing->id_briefing }}">Conteúdo do briefing</label>
+                    <textarea id="conteudoBriefing{{ $briefing->id_briefing }}" name="conteudo_briefing" rows="14" required>{{ $briefing->conteudo_briefing }}</textarea>
+                    <small>Digite livremente as informações do briefing.</small>
                 </div>
             </form>
             <x-slot name="footer">

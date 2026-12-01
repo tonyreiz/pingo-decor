@@ -66,17 +66,16 @@ class BriefingController extends Controller
         return response()->json(['success' => true, 'message' => 'Briefing atualizado com sucesso', 'data' => $briefing->fresh()]);
     }
 
-    private function validatedContent(Request $request): array|JsonResponse
+    private function validatedContent(Request $request): string|JsonResponse
     {
         $dados = $request->validate([
-            'conteudo' => ['required', 'array'],
-        ])['conteudo'];
+            'conteudo' => ['required', 'string'],
+        ], [
+            'conteudo.required' => 'Informe o conteúdo do briefing.',
+            'conteudo.string' => 'O conteúdo do briefing deve ser um texto.',
+        ]);
 
-        if ($dados === []) {
-            return response()->json(['message' => 'O briefing deve conter ao menos um campo.'], 422);
-        }
-
-        return $dados;
+        return $dados['conteudo'];
     }
 
     private function notFound(string $message): JsonResponse
