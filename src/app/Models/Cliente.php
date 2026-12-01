@@ -5,10 +5,13 @@ namespace App\Models;
 use App\Support\PublicImageStorage;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 use Illuminate\Database\Eloquent\Model;
 
-class Cliente extends Model
+class Cliente extends Authenticatable
 {
+    use HasApiTokens;
     use HasFactory;
 
     // Nome explícito da tabela no banco de dados
@@ -26,7 +29,6 @@ class Cliente extends Model
         'nome_cliente',
         'email_cliente',
         'telefone_cliente',
-        'senha_cliente',
         'foto_cliente',
         'status_cliente',
     ];
@@ -35,6 +37,10 @@ class Cliente extends Model
     protected $hidden = [
         'senha_cliente',
     ];
+
+    public function getAuthPassword(){
+        return $this->senha_cliente;
+    }
 
     protected function casts(): array
     {
