@@ -29,6 +29,7 @@ class Cliente extends Authenticatable
         'nome_cliente',
         'email_cliente',
         'telefone_cliente',
+        'senha_cliente',
         'foto_cliente',
         'status_cliente',
     ];
@@ -38,9 +39,15 @@ class Cliente extends Authenticatable
         'senha_cliente',
     ];
 
+    // INFORMA AO SISTEMA DA AUTENTICAÇÃO QUE O CAMPO DE SENHA É 'SENHA_CLIENTE' E NÃO O PADRÃO 'PASSWORD'
+    public function getAuthPasswordName(): string{
+        return 'senha_cliente';
+    }
+
     public function getAuthPassword(){
         return $this->senha_cliente;
     }
+
 
     protected function casts(): array
     {

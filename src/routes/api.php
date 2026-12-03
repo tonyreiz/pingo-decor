@@ -12,6 +12,8 @@ use App\Http\Controllers\Api\V1\FavoritoController;
 use App\Http\Controllers\Api\V1\OrcamentoController;
 use App\Http\Controllers\Api\V1\BriefingController;
 use App\Http\Controllers\Api\V1\PerfilController;
+use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\ContaController;
 
 
 
@@ -76,4 +78,17 @@ Route::prefix('v1')->group(function () {
     Route::post('/orcamentos', [OrcamentoController::class, 'store']);
     Route::put('/orcamentos/{id}', [OrcamentoController::class, 'update'])->whereNumber('id');
     Route::put('/orcamentos/{id}/status', [OrcamentoController::class, 'updateStatus'])->whereNumber('id');
+
+   //LOGIN PÚBLICO COM LIMITE DE TENTATIVAS 
+
+   Route::post('/auth/login', [AuthController::class, 'login'])
+   ->middleware('throttle:5,1'); // Limite de 5 tentativas por minuto
+
+    //REQUER TOKEN SANCTUM VÁLIDO
+    Route::middleware('auth:sanctum')->group(function () {
+        Route::get('/auth/me', [AuthController::class, 'me']);
+        Route::post('/auth/logout', [AuthController::class, 'logout']);
+        Route::get('/perfil', [ContaController::class, 'show']);
+        Route::patch('/perfil', [ContaController::class, 'update']);
+    });
 });
